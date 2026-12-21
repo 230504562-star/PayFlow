@@ -1,0 +1,59 @@
+### PayFlow API examples
+### Start the API first:  python3 main.py api
+### With the "REST Client" VS Code extension, click "Send Request" above each request.
+
+### Health check
+GET http://127.0.0.1:8000/health
+
+### Authorize a payment (VISA)
+POST http://127.0.0.1:8000/payments/authorize
+Content-Type: application/json
+
+{
+  "card_number": "4111 1111 1111 1111",
+  "exp_month": 12,
+  "exp_year": 2030,
+  "cvv": "123",
+  "amount": "100.00",
+  "currency": "USD",
+  "merchant_id": "cafe_istanbul"
+}
+
+### Declined card (returns 402)
+POST http://127.0.0.1:8000/payments/authorize
+Content-Type: application/json
+
+{
+  "card_number": "4000000000000002",
+  "exp_month": 12,
+  "exp_year": 2030,
+  "cvv": "123",
+  "amount": "20.00",
+  "currency": "USD",
+  "merchant_id": "cafe_istanbul"
+}
+
+### Capture  (replace txn_... with the id returned above)
+POST http://127.0.0.1:8000/payments/txn_REPLACE_ME/capture
+
+### Partial refund
+POST http://127.0.0.1:8000/payments/txn_REPLACE_ME/refund
+Content-Type: application/json
+
+{ "amount": "30.00" }
+
+### Full refund of the remaining amount
+POST http://127.0.0.1:8000/payments/txn_REPLACE_ME/refund
+
+### Void (only before capture)
+POST http://127.0.0.1:8000/payments/txn_REPLACE_ME/void
+
+### Get one transaction
+GET http://127.0.0.1:8000/payments/txn_REPLACE_ME
+
+### History (all / filtered)
+GET http://127.0.0.1:8000/payments
+###
+GET http://127.0.0.1:8000/payments?status=CAPTURED
+###
+GET http://127.0.0.1:8000/payments?merchant_id=cafe_istanbul

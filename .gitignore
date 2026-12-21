@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+data/transactions.json
+data/vault.key
+data/*.tmp
+.DS_Store
